@@ -1,0 +1,21 @@
+.fav-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 4px;
+  transition: transform .12s ease, box-shadow .12s ease;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+  z-index: 100;
+}
+.fav-btn:hover { transform: scale(1.05); }
+.fav-btn .heart { width: 20px; height: 20px; fill: none; stroke: #999; stroke-width: 1.2; }
+.fav-btn.fav .heart { fill: #e0245e; stroke: #e0245e; }

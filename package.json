@@ -1,0 +1,12 @@
+{
+  "name": "campusconnect3-root",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev",
+    "install:all": "npm --prefix server i && npm --prefix client i",
+    "dev": "node -e \"require('child_process').spawn('npm', ['run','server'],{stdio:'inherit',shell:true}); require('child_process').spawn('npm',['run','client'],{stdio:'inherit',shell:true});\""
+  },
+  "devDependencies": {}
+}

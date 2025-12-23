@@ -1,0 +1,516 @@
+:root{
+  /* Dark theme (default) */
+  --bg:#0b1020; --panel:#121a31; --muted:#a5b4d6; --ink:#e8ecff;
+  --accent:#6d7cff; --accent2:#7b3fff; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+  --chip:#1b2546;
+  --panel-border: #1f2a4d;
+  /* Performance optimizations */
+  color-scheme: dark light;
+}
+
+/* Optimizations for better performance */
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+html { scroll-behavior: smooth; }
+
+/* Light theme overrides — toggled by setting `data-theme="light"` on <html> or <body> */
+body[data-theme="light"], html[data-theme="light"] {
+  --bg: #f8fafc; /* softer light background */
+  --panel: #ffffff; /* panels are white */
+  --muted: #64748b; /* subtle muted text */
+  --ink: #1e293b; /* primary text dark */
+  /* Match logo palette: dark blue -> orange */
+  --accent: #0369a1; /* softer logo dark blue */
+  --accent2: #ea580c; /* softer logo dark orange */
+  /* RGB helpers for subtle gradient tints */
+  --accent-rgb: 3,105,161;
+  --accent2-rgb: 234,88,12;
+  --ok: #16a34a; --warn:#d97706; --bad:#dc2626;
+  --chip: #f1f5f9;
+}
+
+/* Page hero gradient — theme-aware */
+:root{
+  --page-gradient: linear-gradient(135deg,#081128 0%, #0f1730 50%, #121a31 100%);
+}
+html[data-theme="light"], body[data-theme="light"]{
+  /* Blue-focused hero: stronger blue tint at the edges with a soft light center
+     Panels remain white for readability; adjust opacity to control intensity */
+  --page-gradient: linear-gradient(135deg, rgba(var(--accent-rgb),0.08) 0%, rgba(241,245,249,0.95) 48%, rgba(255,255,255,0.99) 100%);
+}
+.page-hero{
+  background: var(--page-gradient);
+  transition: background .28s ease, color .18s linear;
+}
+/* Light-mode element overrides for better contrast and polish */
+html[data-theme="light"], body[data-theme="light"] {
+  /* inputs and surfaces */
+  --surface-bg: #f1f5f9;
+  --surface-border: #e2e8f0;
+  --panel-border: #e2e8f0;
+  --muted-weak: #78909c;
+}
+
+html[data-theme="light"] input, html[data-theme="light"] select, html[data-theme="light"] textarea, html[data-theme="light"] button{
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  color: var(--ink);
+}
+
+html[data-theme="light"] .card{
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+}
+
+html[data-theme="light"] .toast{background:#ffffff;border:1px solid #e2e8f0;color:var(--ink)}
+html[data-theme="light"] .table th,.table td{border-bottom:1px solid #f1f5f9}
+html[data-theme="light"] .table tr:hover{background:#f8fafc}
+html[data-theme="light"] .chip{background:var(--chip);color:var(--ink)}
+
+/* Buttons in light mode */
+html[data-theme="light"] .btn-primary{background:linear-gradient(180deg,var(--accent),var(--accent2));color:white;box-shadow:0 4px 12px rgba(3,105,161,0.08)}
+html[data-theme="light"] .btn-secondary{background:#f1f5f9;border:1px solid #e2e8f0;color:var(--ink)}
+html[data-theme="light"] .btn-ghost{background:transparent;border:1px solid rgba(15,23,42,0.06);color:var(--muted)}
+html[data-theme="light"] .btn:hover:not(:disabled){box-shadow:0 6px 16px rgba(15,23,42,0.06)}
+
+/* adjust nav and devbar */
+html[data-theme="light"] .nav{background:transparent;border-bottom:1px solid #e2e8f0}
+html[data-theme="light"] .devbar{background:#ffffff;color:var(--ink);border:1px solid #e2e8f0}
+
+/* inputs focus ring for light */
+html[data-theme="light"] .form-input:focus{box-shadow:0 4px 12px rgba(3,105,161,0.06);border-color:var(--accent)}
+
+/* subtle tweak for password toggle focus in light */
+html[data-theme="light"] .input-with-icon .password-toggle:focus{outline:2px solid rgba(3,105,161,0.12)}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 ui-sans-serif,system-ui,Segoe UI,Arial}
+a{color:var(--accent);text-decoration:none}
+input,select,textarea,button{
+  background:#0f1730;border:1px solid #293150;color:var(--ink);border-radius:10px;padding:11px 12px;font-size:15px;transition:border-color .2s ease, box-shadow .2s ease;
+}
+label{display:block;margin:6px 0 2px;color:var(--muted);font-weight:600}
+button{cursor:pointer}
+.container{max-width:1280px;margin:0 auto;padding:20px}
+.row{display:grid;gap:14px}
+.row.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid #1f2a4d;border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:box-shadow .2s ease, transform .2s ease}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--chip);padding:6px 10px;border-radius:999px;color:#cfe3ff}
+.kbd{border:1px solid #2a355e;border-bottom-width:3px;border-radius:8px;padding:0 6px}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{border-bottom:1px solid #263055;padding:12px;text-align:left}
+.table tr:hover{background:#121a31}
+.grid{display:grid;gap:6px}
+.toast-wrap{position:fixed;top:20px;right:20px;display:grid;gap:10px;z-index:3000;pointer-events:none}
+.toast{background:#111b36;border:1px solid #22325e;border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,0.4);color:var(--ink);font-size:14px;font-weight:500;animation:slideIn 0.3s cubic-bezier(.2,.9,.3,1) forwards;pointer-events:all;display:flex;align-items:center;gap:10px;max-width:400px;word-wrap:break-word}
+.toast.toast-success{border-color:#10b98130;background:rgba(16,185,129,0.1);color:#86efac;border-left:4px solid #10b981}
+.toast.toast-error{border-color:#ef444430;background:rgba(239,68,68,0.1);color:#fecaca;border-left:4px solid #ef4444}
+.toast.toast-info{border-color:#3b82f630;background:rgba(59,130,246,0.1);color:#93c5fd;border-left:4px solid #3b82f6}
+@keyframes slideIn{from{transform:translateX(400px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes slideOut{from{transform:translateX(0);opacity:1}to{transform:translateX(400px);opacity:0}}
+.toast.closing{animation:slideOut 0.3s cubic-bezier(.2,.9,.3,1) forwards}
+
+/* Light mode toast improvements */
+html[data-theme="light"] .toast{background:#ffffff;border:1px solid #e2e8f0;color:#1e293b;box-shadow:0 4px 16px rgba(15,23,42,0.08)}
+html[data-theme="light"] .toast.toast-success{border-color:#d1fae5;background:#f0fdf4;color:#065f46;border-left:4px solid #10b981}
+html[data-theme="light"] .toast.toast-error{border-color:#fee2e2;background:#fef2f2;color:#991b1b;border-left:4px solid #dc2626}
+html[data-theme="light"] .toast.toast-info{border-color:#dbeafe;background:#f0f9ff;color:#0c4a6e;border-left:4px solid #0369a1}
+.badge{padding:2px 8px;border-radius:999px;font-weight:700}
+.badge.ok{background:rgba(34,197,94,.15);color:#86efac}
+.badge.warn{background:rgba(245,158,11,.15);color:#fde68a}
+.badge.bad{background:rgba(239,68,68,.15);color:#fecaca}
+hr{border:0;height:1px;background:#1f2a4d;margin:14px 0}
+.empty{opacity:.8}
+.small{font-size:12px;color:var(--muted)}
+.nav{background:#0a1023;border-bottom:1px solid #1f2746}
+.nav a{padding:12px 10px;border-radius:8px}
+.nav .active{background:#162046}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;max-width:80vw;background:var(--panel);border-right:1px solid rgba(31,42,77,0.6);padding:14px 10px;z-index:1600;display:flex;flex-direction:column;gap:12px;transition:width .18s ease,transform .18s ease;overflow-y:auto}
+.sidebar .brand{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px}
+.sidebar .brand img{width:40px;height:40px;border-radius:8px}
+.sidebar .section{margin-top:6px}
+.sidebar .section h4{margin:8px 4px;color:var(--muted);font-size:12px}
+.sidebar a{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:8px;color:var(--ink);text-decoration:none;transition:background .15s ease, color .15s ease}
+.sidebar a:hover{background:rgba(255,255,255,0.02)}
+.sidebar .icon{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center}
+.sidebar .footer{margin-top:auto;display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding-top:6px}
+.sidebar.collapsed{width:72px}
+.sidebar.collapsed a .label{display:none}
+.sidebar .footer .label{display:inline}
+.sidebar.collapsed .footer .label{display:none}
+.sidebar.collapsed .brand span{display:none}
+/* center footer icons when collapsed */
+.sidebar.collapsed .footer{align-items:center}
+.sidebar .footer .footer-item{width:100%;display:flex;align-items:center}
+.sidebar .footer .footer-item .icon{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center}
+
+/* Make footer icon areas match ThemeToggle button size and align visually */
+.sidebar .footer .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center}
+.sidebar .footer .notif-btn .icon{transform:translateY(-5px)}
+.sidebar .footer .notif-btn{padding-left:6px;padding-right:6px;height:36px}
+.sidebar .footer .footer-item{height:36px}
+.sidebar .footer .footer-item .icon > button{height:36px;padding:6px} /* ensure ThemeToggle button fits the icon box */
+.sidebar .footer .btn{height:36px;padding:6px 10px} /* force logout/button to match ThemeToggle */
+
+/* Themed notifications popover used by Navbar and Sidebar */
+.notif-popover{position:fixed;background:var(--panel);color:var(--ink);border:1px solid var(--panel-border);padding:14px;min-width:320px;z-index:2100;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.3);max-height:75vh;overflow-y:auto}
+.notif-popover.right{right:20px;top:70px;left:auto}
+.notif-popover.left{right:auto;top:auto;bottom:auto;transform-origin:right bottom}
+.notif-popover strong{display:block;margin-bottom:8px;font-size:16px}
+.notif-popover .small.muted{color:var(--muted);margin-top:6px}
+.notif-popover .notif-item{padding:10px;border-bottom:1px solid rgba(255,255,255,0.03);border-radius:6px;margin-bottom:6px;background:rgba(255,255,255,0.02);transition:background 0.2s ease}
+.notif-popover .notif-item:hover{background:rgba(255,255,255,0.05)}
+.notif-popover .notif-item:last-child{border-bottom:none;margin-bottom:0}
+.notif-popover .notif-item .small.muted{color:var(--muted)}
+.notif-popover button{background:transparent;border:1px solid rgba(109,124,255,0.3);color:var(--accent);cursor:pointer;padding:6px 10px;border-radius:6px;font-size:12px;transition:all 0.2s ease;margin-top:6px}
+.notif-popover button:hover{background:rgba(109,124,255,0.1);border-color:var(--accent)}
+
+/* Light-theme tweaks for popover */
+html[data-theme="light"] .notif-popover{background:var(--panel);color:var(--ink);border:1px solid var(--panel-border);box-shadow:0 8px 24px rgba(15,23,42,0.12)}
+html[data-theme="light"] .notif-popover .notif-item{background:rgba(3,105,161,0.04);border-bottom:1px solid #f1f5f9}
+html[data-theme="light"] .notif-popover .notif-item:hover{background:rgba(3,105,161,0.08)}
+html[data-theme="light"] .notif-popover button{border:1px solid rgba(3,105,161,0.2);color:var(--accent)}
+html[data-theme="light"] .notif-popover button:hover{background:rgba(3,105,161,0.1)}
+
+/* Responsive popover sizing */
+@media (max-width: 768px) {
+  .notif-popover{min-width:280px;max-width:calc(100vw - 32px)}
+  .notif-popover.right{right:16px;left:auto}
+  .notif-popover.left{left:16px;right:auto}
+}
+/* Popover open/close animation - smooth scale and fade */
+.notif-popover{transform:translateX(-12px) scale(.92);opacity:0;transition:transform .22s cubic-bezier(.2,.9,.3,1),opacity .22s ease}
+.notif-popover.open{transform:translateX(0) scale(1);opacity:1}
+.notif-popover.closing{transform:translateX(-12px) scale(.92);opacity:0}
+
+/* Left-anchored popovers (sidebar) should slide in smoothly from the left */
+.notif-popover.left{transform:translateX(-16px) scale(.92)}
+.notif-popover.left.open{transform:translateX(0) scale(1);opacity:1}
+.notif-popover.left.closing{transform:translateX(-16px) scale(.92);opacity:0}
+
+/* Inline actions menu used in Admin Users table */
+.actions-menu{position:absolute;right:0;top:36px;background:var(--panel);color:var(--ink);border:1px solid var(--panel-border);padding:8px;border-radius:8px;min-width:200px;box-shadow:0 8px 24px rgba(0,0,0,0.3);z-index:400}
+.actions-menu .btn{display:block;width:100%;text-align:left;margin:6px 0}
+.actions-menu select{width:100%;padding:6px;border-radius:8px}
+.actions-menu .small.muted{padding:0 6px;color:var(--muted)}
+
+/* Content shifts when sidebar is present */
+.container.with-sidebar{transition:margin-left .18s ease;padding-left:18px;margin-left:var(--sidebar-width,220px)}
+
+@media (max-width:900px){
+  .sidebar{transform:translateX(-110%)}
+  .sidebar.open{transform:translateX(0)}
+  .container.with-sidebar{margin-left:0;padding-left:18px}
+}
+.devbar{position:fixed;bottom:10px;right:10px;background:#0d1530;color:#cfe3ff;border:1px dashed #2b3a70;border-radius:12px;padding:10px}
+
+/* skeleton loader */
+.skeleton{background:linear-gradient(90deg,#0f1730 0%, #16223a 50%, #0f1730 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite;border-radius:8px}
+.skeleton-line{height:12px;border-radius:6px;margin:8px 0;background:linear-gradient(90deg,#0f1730 0%, #16223a 50%, #0f1730 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* select styles that match the app palette */
+.tx-sort {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid rgba(123,63,255,0.18); /* subtle accent */
+}
+.tx-sort:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(109,124,255,0.06);
+  border-color: var(--accent);
+}
+
+/* Modal / dialog styles */
+.cc-modal-overlay{position:fixed;inset:0;background:rgba(2,6,23,0.5);display:flex;align-items:center;justify-content:center;z-index:2000;animation:fadeIn .2s ease}
+.cc-modal{width:540px;max-width:96%;background:var(--bg);color:var(--ink);padding:24px;border-radius:14px;border:1px solid #1f2a4d;box-shadow:0 12px 32px rgba(2,6,23,0.5)}
+.cc-modal h3{margin:0 0 8px;font-size:1.15rem}
+.cc-modal .muted{color:var(--muted);margin-bottom:12px}
+
+/* modal enter animation */
+.cc-modal{transform:translateY(8px) scale(.96);opacity:0;animation:cc-modal-in .2s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes cc-modal-in{to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* Buttons */
+.btn {padding:9px 14px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;font-size:15px;font-weight:500;transition:transform .12s cubic-bezier(.2,.9,.3,1), box-shadow .12s ease, background-color .12s ease, opacity .12s;will-change:transform, box-shadow}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:linear-gradient(180deg,var(--accent),var(--accent2));color:white;border-color:rgba(0,0,0,0.08);box-shadow:0 4px 14px rgba(47,50,150,0.14)}
+.btn-secondary{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.04);color:var(--ink)}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+/* Micro-interactions for buttons: hover lift, press depress, focus ring */
+.btn{
+  transition: transform .12s cubic-bezier(.2,.9,.3,1), box-shadow .12s ease, background-color .12s ease, opacity .12s;
+  will-change: transform, box-shadow;
+}
+.btn:hover:not(:disabled){
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(2,6,23,0.16);
+}
+.btn:active:not(:disabled){
+  transform: translateY(0) scale(.98);
+  box-shadow: 0 4px 10px rgba(2,6,23,0.1);
+}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(109,124,255,0.12);border-radius:8px}
+.btn-primary:hover{filter:brightness(1.03)}
+.btn-secondary:hover{background:rgba(255,255,255,0.06)}
+.btn-ghost:hover{background:rgba(255,255,255,0.03)}
+
+/* Light mode button improvements */
+html[data-theme="light"] .btn-primary{box-shadow:0 4px 12px rgba(3,105,161,0.15)}
+html[data-theme="light"] .btn-secondary{background:#f1f5f9;border:1px solid #e2e8f0}
+html[data-theme="light"] .btn-ghost{border:1px solid rgba(15,23,42,0.08)}
+html[data-theme="light"] .btn:disabled{opacity:.6}
+html[data-theme="light"] .btn:hover:not(:disabled){ box-shadow: 0 6px 16px rgba(15,23,42,0.08); }
+html[data-theme="light"] .btn-primary:hover{ filter: brightness(1.02); box-shadow: 0 4px 14px rgba(3,105,161,0.2); }
+html[data-theme="light"] .btn-secondary:hover{ background: #e2e8f0; }
+
+/* Respect user's reduced motion preference */
+@media (prefers-reduced-motion: reduce){
+  .btn, .cc-modal{transition:none !important;animation:none !important}
+}
+
+/* Small success pop animation (apply `.animate-success` to an element to play) */
+@keyframes success-pop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.05);opacity:1}100%{transform:scale(1);opacity:1}}
+.animate-success{animation:success-pop .36s cubic-bezier(.2,.9,.3,1)}
+.modal-actions{display:flex;gap:8px;margin-top:14px;justify-content:space-between;align-items:center}
+.modal-primary-actions{display:flex;gap:8px}
+
+/* small helper */
+.amount-display{font-weight:800;font-size:1.2rem;color:var(--ink)}
+
+/* Stripe Payment Form Styles */
+.stripe-form-container {
+  padding: 1rem 0;
+}
+
+.card-element-wrapper {
+  padding: 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--chip);
+  margin-bottom: 1rem;
+  transition: border-color 0.2s;
+}
+
+.card-element-wrapper:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(109, 124, 255, 0.1);
+}
+
+.stripe-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  border: 1px solid;
+}
+
+.stripe-message.error-message {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.stripe-message.success-message {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.stripe-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.stripe-actions .btn {
+  min-width: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Home hero responsive helpers */
+.hero-layout{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;max-width:1100px;width:100%}
+.hero-header{display:flex;align-items:center;gap:12px}
+.hero-header.center{text-align:center;justify-content:center;flex-direction:column}
+.hero-logo{width:200px;height:auto;border-radius:12px;object-fit:contain}
+.hero-title{font-size:1.9rem;line-height:1.05;margin:0}
+
+@media (max-width:720px){
+  .hero-layout{grid-template-columns:1fr;padding:12px}
+  .hero-header{flex-direction:column;gap:10px;text-align:center}
+  .hero-logo{width:120px}
+  .hero-title{font-size:1.5rem}
+}
+
+/* Manual layout overrides for previewing orientations */
+.hero-header.stacked{flex-direction:column;text-align:center}
+.hero-header.inline{flex-direction:row;text-align:left}
+
+/* Spinner animation */
+@keyframes cc-spin{to{transform:rotate(360deg)}}
+@keyframes fadeInLoading{from{opacity:0}to{opacity:1}}
+
+/* Loading overlay and spinner */
+.loading-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  animation:fadeInLoading 0.2s ease;
+  backdrop-filter:blur(2px)
+}
+
+.loading-container{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+  padding:32px;
+  background:var(--panel);
+  border-radius:16px;
+  box-shadow:0 16px 48px rgba(0,0,0,0.4);
+  border:1px solid var(--panel-border)
+}
+
+.spinner{
+  width:48px;
+  height:48px;
+  border:4px solid rgba(109,124,255,0.2);
+  border-top-color:#6d7cff;
+  border-radius:50%;
+  animation:cc-spin 0.8s linear infinite;
+}
+
+.loading-text{
+  font-size:14px;
+  font-weight:500;
+  color:var(--ink);
+  letter-spacing:0.5px;
+}
+
+/* Light mode loading styles */
+html[data-theme="light"] .loading-overlay{
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(3px)
+}
+
+html[data-theme="light"] .loading-container{
+  background:#ffffff;
+  border:1px solid #e2e8f0;
+  box-shadow:0 12px 40px rgba(15,23,42,0.12)
+}
+
+html[data-theme="light"] .spinner{
+  border-color:rgba(3,105,161,0.15);
+  border-top-color:#0369a1
+}
+
+/* Form visual helpers */
+.form-row{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.form-input{padding:11px 13px;border-radius:10px;border:1px solid #293150;background:transparent;color:var(--ink);height:44px;font-size:15px;transition:border-color .2s ease, box-shadow .2s ease}
+.form-input:focus{outline:none;box-shadow:0 4px 12px rgba(47,50,150,0.08);border-color:var(--accent)}
+
+/* input with icon wrapper: places a button/icon inside the input on the right */
+.input-with-icon {
+  position: relative;
+}
+.input-with-icon .form-input {
+  width: 100%;
+  padding-right: 2.6rem; /* room for icon */
+}
+.input-with-icon .password-toggle {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.input-with-icon .password-toggle:focus {
+  outline: 2px solid rgba(59,130,246,0.2);
+  border-radius: 6px;
+}
+/* apply same visuals to selects and textareas */
+select.form-input, textarea.form-input{appearance:none;-webkit-appearance:none;background:transparent;color:var(--ink);border-radius:10px;border:1px solid #293150;padding:10px 12px;height:44px}
+select.form-input option{background:var(--panel);color:var(--ink)}
+.form-input:focus{outline:none;box-shadow:0 6px 18px rgba(47,50,150,0.08);border-color:var(--accent)}
+.form-actions{display:flex;gap:8px;align-items:center}
+.btn{height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px}
+.input-error{color:#ffb4b4;font-size:12px;margin-top:4px}
+.password-toggle{background:transparent;border:0;color:var(--muted);cursor:pointer;padding:6px;border-radius:8px}
+
+/* Compact users toolbar matching app theme */
+.users-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.users-toolbar .form-input{height:36px;padding:8px 10px;border-radius:8px}
+.users-toolbar .btn{height:36px;padding:6px 10px}
+.users-toolbar .small{font-size:12px}
+.users-toolbar .filters{display:flex;gap:8px;align-items:center}
+.users-toolbar label.inline{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:600;color:var(--muted)}
+.users-toolbar .tx-sort{height:36px;padding:6px 8px}
+
+@media (max-width:720px){
+  .users-toolbar{justify-content:flex-start}
+  .users-toolbar .form-input{flex:1 1 200px}
+}
+
+/* Additional improvements for better spacing and mobile responsiveness */
+@media (max-width: 900px) {
+  .container { padding: 16px; }
+  .card { padding: 14px; }
+  .form-input, .btn { font-size: 14px; }
+}
+
+/* Improve readability for long lists and tables */
+.table { font-size: 14px; }
+.table th { font-weight: 600; background: rgba(255,255,255,0.02); }
+
+/* Better visibility for links */
+a { transition: color .15s ease; }
+a:hover { opacity: 0.85; }
+
+/* Improve spacing in forms */
+.form-grid { display: grid; gap: 14px; }
+@media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } }
+
+/* Better shadows for depth */
+.card:hover { box-shadow: 0 12px 28px rgba(0,0,0,.25); }
+
+html[data-theme="light"] .card:hover { box-shadow: 0 8px 18px rgba(15,23,42,0.08); }
+
+/* small icon toggle used in toolbar (filters) */
+.icon-toggle{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer}
+.icon-toggle:hover{background:rgba(255,255,255,0.02);color:var(--ink)}
+.icon-toggle.active{background:linear-gradient(180deg,var(--accent),var(--accent2));color:white;border-color:transparent;box-shadow:0 6px 18px rgba(11,26,64,0.12)}
+.icon-toggle .icon{pointer-events:none}
